@@ -53,6 +53,17 @@ export const initialItems: Item[] = [
   { id: 'demo-6', user_id: null, status: 'found', title: 'Transparent umbrella', category: 'Personal items', description: 'Left beside the library front desk.', location_name: 'Library', latitude: 23.89683, longitude: 121.5422, photo_urls: [], created_at: new Date(Date.now() - 30 * 3600000).toISOString(), is_resolved: false, demo: true },
 ]
 
+export function itemGlyph(item: Pick<Item, 'title' | 'category'>) {
+  const text = (item.title + ' ' + item.category).toLowerCase()
+  if (text.includes('backpack') || text.includes('bag')) return 'backpack'
+  if (text.includes('bottle')) return 'bottle'
+  if (text.includes('card') || text.includes('key')) return 'key'
+  if (text.includes('earbud') || text.includes('electronic')) return 'headphones'
+  if (text.includes('umbrella')) return 'umbrella'
+  if (text.includes('book')) return 'book'
+  return 'package'
+}
+
 export function publicCoordinates(item: Item): [number, number] {
   // Roughly 100 m precision keeps exact handover spots private while preserving a useful campus area.
   return [Number(item.latitude.toFixed(3)), Number(item.longitude.toFixed(3))]
