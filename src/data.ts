@@ -1,0 +1,85 @@
+export const locations = [
+  { name: 'Library', lat: 23.89683, lng: 121.5422, category: 'Academic' },
+  { name: 'Student Activities Center', lat: 23.89805, lng: 121.5429, category: 'Student life' },
+  { name: 'Administration Building', lat: 23.89165, lng: 121.54485, category: 'Administration' },
+  { name: 'Science and Engineering Building I', lat: 23.89772, lng: 121.54435, category: 'Academic' },
+  { name: 'Science and Engineering Building II', lat: 23.89722, lng: 121.54528, category: 'Academic' },
+  { name: 'Dormitory I', lat: 23.89582, lng: 121.53744, category: 'Dormitory' },
+  { name: 'Dormitory II', lat: 23.89495, lng: 121.53692, category: 'Dormitory' },
+  { name: 'Dormitory III', lat: 23.89415, lng: 121.53645, category: 'Dormitory' },
+  { name: 'Dormitory IV', lat: 23.89335, lng: 121.5361, category: 'Dormitory' },
+  { name: 'Dormitory V', lat: 23.90025, lng: 121.54755, category: 'Dormitory' },
+  { name: 'Dormitory VI', lat: 23.90242, lng: 121.5482, category: 'Dormitory' },
+  { name: 'Dormitory VII', lat: 23.89903, lng: 121.54905, category: 'Dormitory' },
+  { name: 'Indoor Sports Center', lat: 23.90308, lng: 121.5447, category: 'Sports' },
+  { name: 'Athletic Field', lat: 23.90402, lng: 121.54235, category: 'Sports' },
+  { name: 'Swimming Pools', lat: 23.90212, lng: 121.54135, category: 'Sports' },
+  { name: 'Lakeside Restaurant', lat: 23.89572, lng: 121.54085, category: 'Dining' },
+  { name: 'Campus Security Office', lat: 23.8909, lng: 121.54525, category: 'Recovery point' },
+  { name: 'Main Entrance', lat: 23.89025, lng: 121.54562, category: 'Entrance' },
+  { name: 'North Entrance', lat: 23.90515, lng: 121.54315, category: 'Entrance' },
+  { name: 'Hwa Lake', lat: 23.89715, lng: 121.53895, category: 'Landmark' },
+  { name: 'Dong Lake', lat: 23.8924, lng: 121.5415, category: 'Landmark' },
+  { name: 'Other campus location', lat: 23.89683, lng: 121.5422, category: 'Other' },
+] as const
+
+export type ItemStatus = 'lost' | 'found'
+export type Item = {
+  id: string
+  user_id: string | null
+  status: ItemStatus
+  title: string
+  category: string
+  description: string
+  private_detail?: string
+  location_name: string
+  latitude: number
+  longitude: number
+  photo_urls: string[]
+  created_at: string
+  is_resolved: boolean
+  demo?: boolean
+  demo_owner?: boolean
+}
+
+export const categories = ['Electronics', 'Personal items', 'Keys & access cards', 'Clothing', 'Books & stationery', 'Other']
+
+export const initialItems: Item[] = [
+  { id: 'demo-1', user_id: null, status: 'lost', title: 'Navy blue backpack', category: 'Personal items', description: 'Lost near the library entrance.', location_name: 'Library', latitude: 23.89683, longitude: 121.5422, photo_urls: [], created_at: new Date(Date.now() - 25 * 60000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-2', user_id: null, status: 'found', title: 'Stainless steel bottle', category: 'Personal items', description: 'Found on a table in the student center.', location_name: 'Student Activities Center', latitude: 23.89805, longitude: 121.5429, photo_urls: [], created_at: new Date(Date.now() - 95 * 60000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-3', user_id: null, status: 'lost', title: 'Dormitory access card', category: 'Keys & access cards', description: 'Blue access card with a small sticker.', location_name: 'Dormitory III', latitude: 23.89415, longitude: 121.53645, photo_urls: [], created_at: new Date(Date.now() - 4 * 3600000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-4', user_id: null, status: 'found', title: 'Keys with green keychain', category: 'Keys & access cards', description: 'A few keys on a green tag.', location_name: 'Indoor Sports Center', latitude: 23.90308, longitude: 121.5447, photo_urls: [], created_at: new Date(Date.now() - 8 * 3600000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-5', user_id: null, status: 'lost', title: 'Black wireless earbuds', category: 'Electronics', description: 'Small charging case, matte black.', location_name: 'Science and Engineering Building I', latitude: 23.89772, longitude: 121.54435, photo_urls: [], created_at: new Date(Date.now() - 22 * 3600000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-6', user_id: null, status: 'found', title: 'Transparent umbrella', category: 'Personal items', description: 'Left beside the library front desk.', location_name: 'Library', latitude: 23.89683, longitude: 121.5422, photo_urls: [], created_at: new Date(Date.now() - 30 * 3600000).toISOString(), is_resolved: false, demo: true },
+]
+
+export function publicCoordinates(item: Item): [number, number] {
+  // Roughly 100 m precision keeps exact handover spots private while preserving a useful campus area.
+  return [Number(item.latitude.toFixed(3)), Number(item.longitude.toFixed(3))]
+}
+
+export function relativeDate(date: string) {
+  const minutes = Math.max(1, Math.floor((Date.now() - new Date(date).getTime()) / 60000))
+  if (minutes < 60) return `${minutes} min ago`
+  const hours = Math.floor(minutes / 60)
+  if (hours < 24) return `${hours} hr${hours === 1 ? '' : 's'} ago`
+  return `${Math.floor(hours / 24)} day${Math.floor(hours / 24) === 1 ? '' : 's'} ago`
+}
+
+export function matchingItems(items: Item[], item: Item) {
+  const words = new Set(item.title.toLowerCase().split(/\W+/).filter((word) => word.length > 2))
+  return items.filter((candidate) => {
+    if (candidate.id === item.id || candidate.status === item.status || candidate.is_resolved || item.is_resolved) return false
+    const overlap = candidate.category === item.category || candidate.title.toLowerCase().split(/\W+/).some((word) => words.has(word))
+    if (!overlap) return false
+    const hours = Math.abs(new Date(item.created_at).getTime() - new Date(candidate.created_at).getTime()) / 3600000
+    return hours < 24 * 30
+  }).map((candidate) => {
+    const sharedWords = candidate.title.toLowerCase().split(/\W+/).filter((word) => words.has(word)).length
+    const distance = Math.hypot((item.latitude - candidate.latitude) * 85, (item.longitude - candidate.longitude) * 102)
+    const score = Math.min(98, 58 + (candidate.category === item.category ? 20 : 0) + Math.min(12, sharedWords * 6) + (distance < 0.5 ? 8 : distance < 2 ? 4 : 0))
+    return { item: candidate, score }
+  }).sort((a, b) => b.score - a.score).slice(0, 3)
+}
+
+

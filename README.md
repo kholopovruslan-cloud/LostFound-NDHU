@@ -1,19 +1,42 @@
-# Lost&Found — NDHU Campus
+# Lost&Found NDHU
 
-An English-first campus lost and found prototype for National Dong Hwa University.
+An English-language campus lost and found app for National Dong Hwa University. It combines an interactive OpenStreetMap campus map with NDHU building locations and a shared item feed.
 
 ## Features
 
-- Browse recent lost and found reports
-- Search items and filter by status, category, and campus location
-- View a schematic NDHU campus map with report markers
-- See suggested item matches and campus recovery points
-- Submit a lost or found report with the report form
+- Browse, search, and filter lost and found reports by category or campus location.
+- Explore report pins on a zoomable, pannable campus map.
+- Select a campus place or click the map to report where an item was lost or found.
+- Upload up to three photos per report; images are resized and compressed in the browser.
+- Sign up and sign in with email, edit your reports, and mark items as returned.
+- See likely opposite-status matches and send a private return request to a report owner.
+- Review and accept or decline return requests for your own reports.
+- Keep precise report coordinates private; public map pins are rounded to roughly 100 m.
+- Use a browser-local preview without Supabase credentials.
 
-## Run locally
+## Local development
 
-Open `index.html` in a modern web browser. No build step or dependencies are required.
+Requires Node.js 22 or newer. Run npm ci, copy .env.example to .env.local, then run npm run dev.
 
-## Prototype notes
+Without Supabase credentials, the app runs in Preview mode. New preview reports (including compressed photos) are saved in the current browser only.
 
-This first version is a front-end prototype. Reports are stored in page memory and reset when the page reloads. Authentication, persistent storage, live maps, and real notifications are not connected yet.
+## Connect Supabase
+
+1. Create a Supabase project.
+2. In its SQL Editor, run [the initial schema migration](supabase/migrations/202612070001_initial_schema.sql).
+3. Enable email sign-in in Authentication. Configure the site URL and allowed redirect URLs for local development and the GitHub Pages URL.
+4. Copy the project URL and anon/public key into .env.local as VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+5. Restart the dev server. User accounts, shared reports, image storage, and private return requests will then use Supabase.
+
+The anon key is intended for browser use; access is restricted by the included database and storage policies. Never put a Supabase service-role key in the frontend or GitHub repository.
+
+## Deploy to GitHub Pages
+
+The included GitHub Actions workflow builds and deploys on pushes to master. In repository settings, enable Pages with GitHub Actions as the build and deployment source. Add these repository Actions secrets for the shared app: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+
+If those secrets are absent, the deployed site builds in Preview mode and reports remain browser-local.
+
+## Map and data notes
+
+Map tiles are provided by OpenStreetMap and include its required attribution. NDHU location labels follow the University's [official campus maps](https://www.ndhu.edu.tw/p/405-1000-47512,c18204.php?Lang=en). The Library coordinate is based on its OpenStreetMap feature; other campus place pins are approximate reference points and should be field-checked before a university pilot. The app does not copy or rehost the University's map artwork.
+
