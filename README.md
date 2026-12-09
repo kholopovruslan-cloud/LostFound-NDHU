@@ -1,6 +1,6 @@
 # Lost&Found NDHU
 
-An English-language campus lost and found app for National Dong Hwa University. It combines an interactive OpenStreetMap campus map with NDHU building locations and a shared item feed.
+An English and Traditional Chinese campus lost and found app for National Dong Hwa University. It combines an interactive OpenStreetMap campus map with NDHU building locations and a shared item feed.
 
 ## Features
 
@@ -8,13 +8,16 @@ An English-language campus lost and found app for National Dong Hwa University. 
 - Explore report pins on a zoomable, pannable campus map.
 - Select a campus place or click the map to report where an item was lost or found.
 - Upload up to three photos per report; images are resized and compressed in the browser.
+- Take a photo on mobile or choose one from the device, preview and reorder images, and confirm public-photo safety before publishing.
+- View active NDHU Recovery Points on the campus map and suggest one in a private handover chat.
+- Switch the interface between English and Traditional Chinese.
 - Sign up and sign in with email, edit your reports, and mark items as returned.
 - See likely opposite-status matches and send a private return request to a report owner.
 - Review and accept or decline return requests for your own reports.
 - Keep precise report coordinates private; public map pins are rounded to roughly 100 m.
 - Use a browser-local preview without Supabase credentials.
 - Switch between Discover, Campus map, My items, Messages, and Profile with responsive desktop and mobile navigation.
-- Replace emoji fallbacks with item-specific artwork; real reports display uploaded photos.
+- Show clearly labeled demo photos for sample reports; real reports display the photos uploaded by their authors.
 - Open a private, realtime handover chat only after the owner accepts a return request, with unread indicators.
 - Submit listing flags and give assigned NDHU moderators tools to review reports and manage recovery points.
 
@@ -43,9 +46,20 @@ The included GitHub Actions workflow builds and deploys on pushes to master. In 
 
 If those secrets are absent, the deployed site builds in Preview mode and reports remain browser-local.
 
-Chat, shared accounts, image storage, moderation, and Recovery Point administration require the Supabase migration and repository secrets. The English UI keeps report photos supplied by the person who posts each report; sample items use labeled item artwork.
+Chat, shared accounts, image storage, moderation, and Recovery Point administration require the Supabase migration and repository secrets. Report photos are public; uploaders must confirm they have removed visible personal information. Demo photos are illustrative examples, not photos of actual NDHU reports.
 
 ## Map and data notes
 
 Map tiles are provided by OpenStreetMap and include its required attribution. NDHU location labels follow the University's [official campus maps](https://www.ndhu.edu.tw/p/405-1000-47512,c18204.php?Lang=en). The Library coordinate is based on its OpenStreetMap feature; other campus place pins are approximate reference points and should be field-checked before a university pilot. The app does not copy or rehost the University's map artwork.
+
+## Demo photo credits
+
+Sample listings use locally bundled illustrative photos from Pexels. Pexels states that its photos are free to use under the [Pexels License](https://www.pexels.com/license/); creator attribution is included here as a courtesy. These photos are examples and do not depict actual NDHU reports.
+
+- Backpack — Matheus Bertelli, [Pexels](https://www.pexels.com/photo/blue-and-brown-backpack-on-the-ground-2905238/)
+- Bottle — Felix Mittermeier, [Pexels](https://www.pexels.com/photo/silver-bottle-on-gray-surface-2832062/)
+- Blank card — Iwaria, [Pexels](https://www.pexels.com/photo/person-holding-a-white-card-8656829/)
+- Keys — Pexels, [photo page](https://www.pexels.com/photo/a-close-up-shot-of-silver-keys-12496893/)
+- Earbuds — Pexels, [photo page](https://www.pexels.com/photo/wireless-earphones-3585797/)
+- Umbrella — Mustafa Kocatürk, [Pexels](https://www.pexels.com/photo/a-transparent-umbrella-on-a-rainy-day-14159405/)
 

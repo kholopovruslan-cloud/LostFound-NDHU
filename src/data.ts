@@ -42,15 +42,30 @@ export type Item = {
   demo_owner?: boolean
 }
 
+export type RecoveryPoint = {
+  id: string
+  name: string
+  description: string
+  latitude: number
+  longitude: number
+  is_active: boolean
+}
+
+export const initialRecoveryPoints: RecoveryPoint[] = [
+  { id: 'demo-security', name: 'Campus Security Office', description: 'Main entrance area · confirm staffed hours with campus security.', latitude: 23.8909, longitude: 121.54525, is_active: true },
+  { id: 'demo-sac', name: 'Student Activities Center', description: 'Central campus · agree on a public handover time.', latitude: 23.89805, longitude: 121.5429, is_active: true },
+]
+
 export const categories = ['Electronics', 'Personal items', 'Keys & access cards', 'Clothing', 'Books & stationery', 'Other']
+const demoPhoto = (file: string) => `${import.meta.env.BASE_URL}demo-items/${file}`
 
 export const initialItems: Item[] = [
-  { id: 'demo-1', user_id: null, status: 'lost', title: 'Navy blue backpack', category: 'Personal items', description: 'Lost near the library entrance.', location_name: 'Library', latitude: 23.89683, longitude: 121.5422, photo_urls: [], created_at: new Date(Date.now() - 25 * 60000).toISOString(), is_resolved: false, demo: true },
-  { id: 'demo-2', user_id: null, status: 'found', title: 'Stainless steel bottle', category: 'Personal items', description: 'Found on a table in the student center.', location_name: 'Student Activities Center', latitude: 23.89805, longitude: 121.5429, photo_urls: [], created_at: new Date(Date.now() - 95 * 60000).toISOString(), is_resolved: false, demo: true },
-  { id: 'demo-3', user_id: null, status: 'lost', title: 'Dormitory access card', category: 'Keys & access cards', description: 'Blue access card with a small sticker.', location_name: 'Dormitory III', latitude: 23.89415, longitude: 121.53645, photo_urls: [], created_at: new Date(Date.now() - 4 * 3600000).toISOString(), is_resolved: false, demo: true },
-  { id: 'demo-4', user_id: null, status: 'found', title: 'Keys with green keychain', category: 'Keys & access cards', description: 'A few keys on a green tag.', location_name: 'Indoor Sports Center', latitude: 23.90308, longitude: 121.5447, photo_urls: [], created_at: new Date(Date.now() - 8 * 3600000).toISOString(), is_resolved: false, demo: true },
-  { id: 'demo-5', user_id: null, status: 'lost', title: 'Black wireless earbuds', category: 'Electronics', description: 'Small charging case, matte black.', location_name: 'Science and Engineering Building I', latitude: 23.89772, longitude: 121.54435, photo_urls: [], created_at: new Date(Date.now() - 22 * 3600000).toISOString(), is_resolved: false, demo: true },
-  { id: 'demo-6', user_id: null, status: 'found', title: 'Transparent umbrella', category: 'Personal items', description: 'Left beside the library front desk.', location_name: 'Library', latitude: 23.89683, longitude: 121.5422, photo_urls: [], created_at: new Date(Date.now() - 30 * 3600000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-1', user_id: null, status: 'lost', title: 'Navy blue backpack', category: 'Personal items', description: 'Lost near the library entrance.', location_name: 'Library', latitude: 23.89683, longitude: 121.5422, photo_urls: [demoPhoto('backpack.jpg')], created_at: new Date(Date.now() - 25 * 60000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-2', user_id: null, status: 'found', title: 'Stainless steel bottle', category: 'Personal items', description: 'Found on a table in the student center.', location_name: 'Student Activities Center', latitude: 23.89805, longitude: 121.5429, photo_urls: [demoPhoto('bottle.jpg')], created_at: new Date(Date.now() - 95 * 60000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-3', user_id: null, status: 'lost', title: 'Dormitory access card', category: 'Keys & access cards', description: 'Blue access card with a small sticker.', location_name: 'Dormitory III', latitude: 23.89415, longitude: 121.53645, photo_urls: [demoPhoto('access-card.jpg')], created_at: new Date(Date.now() - 4 * 3600000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-4', user_id: null, status: 'found', title: 'Keys with green keychain', category: 'Keys & access cards', description: 'A few keys on a green tag.', location_name: 'Indoor Sports Center', latitude: 23.90308, longitude: 121.5447, photo_urls: [demoPhoto('keys.jpg')], created_at: new Date(Date.now() - 8 * 3600000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-5', user_id: null, status: 'lost', title: 'Black wireless earbuds', category: 'Electronics', description: 'Small charging case, matte black.', location_name: 'Science and Engineering Building I', latitude: 23.89772, longitude: 121.54435, photo_urls: [demoPhoto('earbuds.jpg')], created_at: new Date(Date.now() - 22 * 3600000).toISOString(), is_resolved: false, demo: true },
+  { id: 'demo-6', user_id: null, status: 'found', title: 'Transparent umbrella', category: 'Personal items', description: 'Left beside the library front desk.', location_name: 'Library', latitude: 23.89683, longitude: 121.5422, photo_urls: [demoPhoto('umbrella.jpg')], created_at: new Date(Date.now() - 30 * 3600000).toISOString(), is_resolved: false, demo: true },
 ]
 
 export function itemGlyph(item: Pick<Item, 'title' | 'category'>) {
@@ -69,12 +84,13 @@ export function publicCoordinates(item: Item): [number, number] {
   return [Number(item.latitude.toFixed(3)), Number(item.longitude.toFixed(3))]
 }
 
-export function relativeDate(date: string) {
+export function relativeDate(date: string, language: 'en' | 'zh-TW' = 'en') {
   const minutes = Math.max(1, Math.floor((Date.now() - new Date(date).getTime()) / 60000))
-  if (minutes < 60) return `${minutes} min ago`
+  if (minutes < 60) return language === 'zh-TW' ? `${minutes} 分鐘前` : `${minutes} min ago`
   const hours = Math.floor(minutes / 60)
-  if (hours < 24) return `${hours} hr${hours === 1 ? '' : 's'} ago`
-  return `${Math.floor(hours / 24)} day${Math.floor(hours / 24) === 1 ? '' : 's'} ago`
+  if (hours < 24) return language === 'zh-TW' ? `${hours} 小時前` : `${hours} hr${hours === 1 ? '' : 's'} ago`
+  const days = Math.floor(hours / 24)
+  return language === 'zh-TW' ? `${days} 天前` : `${days} day${days === 1 ? '' : 's'} ago`
 }
 
 export function matchingItems(items: Item[], item: Item) {
