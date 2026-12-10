@@ -11,6 +11,8 @@ export const locations = [
   { name: 'Dormitory V', lat: 23.90025, lng: 121.54755, category: 'Dormitory' },
   { name: 'Dormitory VI', lat: 23.90242, lng: 121.5482, category: 'Dormitory' },
   { name: 'Dormitory VII', lat: 23.89903, lng: 121.54905, category: 'Dormitory' },
+  // Approximate residential-area point from the official campus plan; report pins remain user-adjustable.
+  { name: 'Dormitory VIII', lat: 23.90072, lng: 121.54863, category: 'Dormitory' },
   { name: 'Indoor Sports Center', lat: 23.90308, lng: 121.5447, category: 'Sports' },
   { name: 'Athletic Field', lat: 23.90402, lng: 121.54235, category: 'Sports' },
   { name: 'Swimming Pools', lat: 23.90212, lng: 121.54135, category: 'Sports' },
@@ -38,6 +40,11 @@ export type Item = {
   photo_urls: string[]
   created_at: string
   is_resolved: boolean
+  updated_at?: string
+  archived_at?: string | null
+  is_stale?: boolean
+  is_archived?: boolean
+  can_verify_claims?: boolean
   demo?: boolean
   demo_owner?: boolean
 }
@@ -57,6 +64,23 @@ export const initialRecoveryPoints: RecoveryPoint[] = [
 ]
 
 export const categories = ['Electronics', 'Personal items', 'Keys & access cards', 'Clothing', 'Books & stationery', 'Other']
+export const campusZones = [
+  { name: 'Academic zone', categories: ['Academic'] },
+  { name: 'Administrative zone', categories: ['Administration'] },
+  { name: 'Residential zone', categories: ['Dormitory'] },
+  { name: 'Campus amenities', categories: ['Student life', 'Sports', 'Dining', 'Recovery point', 'Entrance', 'Landmark'] },
+  { name: 'Other', categories: ['Other'] },
+] as const
+export function locationForItem(item: Pick<Item, 'location_name'>) {
+  return locations.find((location) => location.name === item.location_name)
+}
+export function zoneForItem(item: Pick<Item, 'location_name'>) {
+  const category = locationForItem(item)?.category || 'Other'
+  return campusZones.find((zone) => (zone.categories as readonly string[]).includes(category))?.name || 'Other'
+}
+export function dormitoryNames() {
+  return locations.filter((location) => location.category === 'Dormitory').map((location) => location.name)
+}
 const demoPhoto = (file: string) => `${import.meta.env.BASE_URL}demo-items/${file}`
 
 export const initialItems: Item[] = [

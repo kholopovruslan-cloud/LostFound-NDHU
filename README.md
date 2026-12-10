@@ -11,9 +11,12 @@ An English and Traditional Chinese campus lost and found app for National Dong H
 - Take a photo on mobile or choose one from the device, preview and reorder images, and confirm public-photo safety before publishing.
 - View active NDHU Recovery Points on the campus map and suggest one in a private handover chat.
 - Switch the interface between English and Traditional Chinese.
-- Sign up and sign in with email, edit your reports, and mark items as returned.
+- Sign up and sign in with email, edit and archive your reports, and complete returns only after both participants confirm.
 - See likely opposite-status matches and send a private return request to a report owner.
 - Review and accept or decline return requests for your own reports.
+- Verify return claims privately, agree a Recovery Point and meeting time, and confirm a return with both participants.
+- Renew aging reports, see in-app reminders after 30 days, and restore or close archived listings.
+- Filter the campus map and report feed by NDHU campus zone and individual dormitory.
 - Keep precise report coordinates private; public map pins are rounded to roughly 100 m.
 - Use a browser-local preview without Supabase credentials.
 - Switch between Discover, Campus map, My items, Messages, and Profile with responsive desktop and mobile navigation.
@@ -32,9 +35,10 @@ Without Supabase credentials, the app runs in Preview mode. New preview reports 
 1. Create a Supabase project.
 2. In its SQL Editor, run [the initial schema migration](supabase/migrations/202612070001_initial_schema.sql).
 3. Run the additive [v3 pilot migration](supabase/migrations/202612070002_v3_pilot_features.sql) after the initial schema.
-4. Enable email sign-in in Authentication. Configure the site URL and allowed redirect URLs for local development and the GitHub Pages URL.
-5. Copy the project URL and anon/public key into .env.local as VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
-6. Restart the dev server. User accounts, shared reports, image storage, return requests, and accepted-request chats will then use Supabase.
+4. Run the additive [v5 return workflow migration](supabase/migrations/202612100001_v5_return_workflow.sql).
+5. Enable email sign-in in Authentication. Configure the site URL and allowed redirect URLs for local development and the GitHub Pages URL.
+6. Copy the project URL and anon/public key into .env.local as VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+7. Restart the dev server. User accounts, shared reports, image storage, return requests, and accepted-request chats will then use Supabase.
 
 To assign a moderator, create the user's account, then add their auth user UUID to `public.app_admins` in the Supabase SQL Editor. The app does not let users grant themselves moderator access.
 
@@ -46,7 +50,7 @@ The included GitHub Actions workflow builds and deploys on pushes to master. In 
 
 If those secrets are absent, the deployed site builds in Preview mode and reports remain browser-local.
 
-Chat, shared accounts, image storage, moderation, and Recovery Point administration require the Supabase migration and repository secrets. Report photos are public; uploaders must confirm they have removed visible personal information. Demo photos are illustrative examples, not photos of actual NDHU reports.
+Shared claims, two-party handover, archived listings, chat, shared accounts, image storage, moderation, and Recovery Point administration require all Supabase migrations and repository secrets. In Preview mode, report aging and archive controls remain local to the browser; cross-user claim and return workflows are unavailable. Report photos are public; uploaders must confirm they have removed visible personal information. Demo photos are illustrative examples, not photos of actual NDHU reports.
 
 ## Map and data notes
 
