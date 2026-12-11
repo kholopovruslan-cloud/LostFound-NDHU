@@ -36,9 +36,10 @@ Without Supabase credentials, the app runs in Preview mode. New preview reports 
 2. In its SQL Editor, run [the initial schema migration](supabase/migrations/202612070001_initial_schema.sql).
 3. Run the additive [v3 pilot migration](supabase/migrations/202612070002_v3_pilot_features.sql) after the initial schema.
 4. Run the additive [v5 return workflow migration](supabase/migrations/202612100001_v5_return_workflow.sql).
-5. Enable email sign-in in Authentication. Configure the site URL and allowed redirect URLs for local development and the GitHub Pages URL.
-6. Copy the project URL and anon/public key into .env.local as VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
-7. Restart the dev server. User accounts, shared reports, image storage, return requests, and accepted-request chats will then use Supabase.
+5. Run the additive [v6 notifications and moderation migration](supabase/migrations/202612110001_v6_notifications_moderation.sql).
+6. Enable email sign-in in Authentication. Configure the site URL and allowed redirect URLs for local development and the GitHub Pages URL.
+7. Copy the project URL and anon/public key into .env.local as VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+8. Restart the dev server. User accounts, shared reports, image storage, return requests, realtime in-app notifications, and moderator tools will then use Supabase.
 
 To assign a moderator, create the user's account, then add their auth user UUID to `public.app_admins` in the Supabase SQL Editor. The app does not let users grant themselves moderator access.
 
@@ -50,7 +51,7 @@ The included GitHub Actions workflow builds and deploys on pushes to master. In 
 
 If those secrets are absent, the deployed site builds in Preview mode and reports remain browser-local.
 
-Shared claims, two-party handover, archived listings, chat, shared accounts, image storage, moderation, and Recovery Point administration require all Supabase migrations and repository secrets. In Preview mode, report aging and archive controls remain local to the browser; cross-user claim and return workflows are unavailable. Report photos are public; uploaders must confirm they have removed visible personal information. Demo photos are illustrative examples, not photos of actual NDHU reports.
+Shared claims, two-party handover, archived listings, chat, match and return notifications, moderator queues, Recovery Point editing, shared accounts, and image storage require all Supabase migrations and repository secrets. In Preview mode, report aging and archive controls remain local to the browser; cross-user claim and return workflows are unavailable. Report photos are public; uploaders must confirm they have removed visible personal information. Demo photos are illustrative examples, not photos of actual NDHU reports.
 
 ## Map and data notes
 

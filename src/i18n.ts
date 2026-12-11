@@ -87,6 +87,8 @@ const zhTW: Record<string, string> = {
   'Confirm item returned': '確認物品已歸還', 'Waiting for the other person to confirm.': '正在等待對方確認。',
   'Your confirmation is saved; the report closes after the second confirmation.': '已儲存你的確認；對方確認後刊登才會關閉。',
   'Both participants confirmed.': '雙方皆已確認。', 'Both participants confirmed the handover.': '雙方皆已確認完成交接。',
+  'Notifications': '通知', 'Mark all read': '全部標示為已讀', 'Possible item match': '可能相符的物品', 'New return request': '新的認領申請', 'Return status updated': '認領狀態已更新', 'No notifications yet.': '目前沒有通知。',
+  'Open flags': '待處理檢舉', 'Stale listings': '過期刊登', 'Refresh flags': '重新整理檢舉', 'Refresh stale listings': '重新整理過期刊登', 'No open flags.': '目前沒有待處理檢舉。', 'No stale listings.': '目前沒有過期刊登。', 'Reported item': '被檢舉物品', 'Mark reviewed': '標示已審查', 'Dismiss': '忽略', 'days since update': '天未更新', 'Keep active': '保留刊登', 'Archive listing': '封存刊登', 'Edit': '編輯', 'Campus handover location': '校園交接地點',
   'meeting_proposed': '已提出交接時間', 'meeting_agreed': '已確認交接時間',
   'handover_pending_confirmation': '等待雙方確認歸還',
 }
