@@ -32,12 +32,12 @@ Without Supabase credentials, the app runs in Preview mode. New preview reports 
 
 ## Connect Supabase
 
-1. Create a Supabase project.
+1. Create a Supabase project (the app cannot register or sign in until this exists).
 2. In its SQL Editor, run [the initial schema migration](supabase/migrations/202612070001_initial_schema.sql).
 3. Run the additive [v3 pilot migration](supabase/migrations/202612070002_v3_pilot_features.sql) after the initial schema.
 4. Run the additive [v5 return workflow migration](supabase/migrations/202612100001_v5_return_workflow.sql).
 5. Run the additive [v6 notifications and moderation migration](supabase/migrations/202612110001_v6_notifications_moderation.sql).
-6. Enable email sign-in in Authentication. Configure the site URL and allowed redirect URLs for local development and the GitHub Pages URL.
+6. Enable email sign-in in Authentication. Set the site URL and add redirect URLs for local development plus `https://kholopovruslan-cloud.github.io/LostFound-NDHU/**`; confirmation emails return to the app path.
 7. Copy the project URL and anon/public key into .env.local as VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
 8. Restart the dev server. User accounts, shared reports, image storage, return requests, realtime in-app notifications, and moderator tools will then use Supabase.
 
@@ -49,7 +49,7 @@ The anon key is intended for browser use; access is restricted by the included d
 
 The included GitHub Actions workflow builds and deploys on pushes to master. In repository settings, enable Pages with GitHub Actions as the build and deployment source. Add these repository Actions secrets for the shared app: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
 
-If those secrets are absent, the deployed site builds in Preview mode and reports remain browser-local.
+If those secrets are absent, the deployed site builds in Preview mode and reports remain browser-local. Sign-in and registration are disabled with an explanation until Supabase is connected.
 
 Shared claims, two-party handover, archived listings, chat, match and return notifications, moderator queues, Recovery Point editing, shared accounts, and image storage require all Supabase migrations and repository secrets. In Preview mode, report aging and archive controls remain local to the browser; cross-user claim and return workflows are unavailable. Report photos are public; uploaders must confirm they have removed visible personal information. Demo photos are illustrative examples, not photos of actual NDHU reports.
 
