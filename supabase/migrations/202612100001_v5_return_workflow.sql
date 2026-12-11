@@ -189,12 +189,13 @@ returns public.return_requests language plpgsql security definer set search_path
 as $$
 declare v_request public.return_requests; v_reporter_id uuid; v_now timestamptz:=now();
 begin
-  select rr,r.user_id into v_request,v_reporter_id from public.return_requests rr
+  select rr.* into v_request from public.return_requests rr
   join public.reports r on r.id=rr.report_id
   where rr.id=p_request_id and rr.status in ('meeting_agreed','handover_pending_confirmation')
     and (auth.uid()=rr.requester_id or auth.uid()=r.user_id)
   for update of rr;
   if not found then raise exception 'This handover is not ready for confirmation'; end if;
+  select r.user_id into v_reporter_id from public.reports r where r.id=v_request.report_id;
   if auth.uid()=v_reporter_id then
     update public.return_requests set reporter_handover_confirmed_at=coalesce(reporter_handover_confirmed_at,v_now)
       where id=p_request_id returning * into v_request;
