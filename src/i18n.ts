@@ -87,7 +87,7 @@ const zhTW: Record<string, string> = {
   'Confirm item returned': '確認物品已歸還', 'Waiting for the other person to confirm.': '正在等待對方確認。',
   'Your confirmation is saved; the report closes after the second confirmation.': '已儲存你的確認；對方確認後刊登才會關閉。',
   'Both participants confirmed.': '雙方皆已確認。', 'Both participants confirmed the handover.': '雙方皆已確認完成交接。',
-  'Sign-in is disabled because this site is not connected to Supabase yet. Configure the GitHub Actions Supabase secrets to enable registration and login.': '此網站尚未連接 Supabase，因此無法登入。請設定 GitHub Actions 的 Supabase Secrets 以啟用註冊和登入。', 'Account sign-in is unavailable until Supabase is configured.': '設定 Supabase 後即可使用帳戶登入。',
+  'Demo mode: this account exists only in this browser. No email is sent, and the password is not saved.': '示範模式：帳戶只存在於此瀏覽器，不會寄送電子郵件，也不會儲存密碼。', 'Local demo account': '本機示範帳戶', 'Demo account created in this browser.': '已在此瀏覽器建立示範帳戶。', 'Signed in to the demo account.': '已登入示範帳戶。',
   'Notifications': '通知', 'Mark all read': '全部標示為已讀', 'Possible item match': '可能相符的物品', 'New return request': '新的認領申請', 'Return status updated': '認領狀態已更新', 'No notifications yet.': '目前沒有通知。',
   'Open flags': '待處理檢舉', 'Stale listings': '過期刊登', 'Refresh flags': '重新整理檢舉', 'Refresh stale listings': '重新整理過期刊登', 'No open flags.': '目前沒有待處理檢舉。', 'No stale listings.': '目前沒有過期刊登。', 'Reported item': '被檢舉物品', 'Mark reviewed': '標示已審查', 'Dismiss': '忽略', 'days since update': '天未更新', 'Keep active': '保留刊登', 'Archive listing': '封存刊登', 'Edit': '編輯', 'Campus handover location': '校園交接地點',
   'meeting_proposed': '已提出交接時間', 'meeting_agreed': '已確認交接時間',

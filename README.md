@@ -49,9 +49,9 @@ The anon key is intended for browser use; access is restricted by the included d
 
 The included GitHub Actions workflow builds and deploys on pushes to master. In repository settings, enable Pages with GitHub Actions as the build and deployment source. Add these repository Actions secrets for the shared app: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
 
-If those secrets are absent, the deployed site builds in Preview mode and reports remain browser-local. Sign-in and registration are disabled with an explanation until Supabase is connected.
+If those secrets are absent, the deployed site builds in Preview mode. Demo sign-in accepts any email and an eight-character password; it stores only the email in this browser and sends no email. Reports are browser-local, and six sample reports remain visible.
 
-Shared claims, two-party handover, archived listings, chat, match and return notifications, moderator queues, Recovery Point editing, shared accounts, and image storage require all Supabase migrations and repository secrets. In Preview mode, report aging and archive controls remain local to the browser; cross-user claim and return workflows are unavailable. Report photos are public; uploaders must confirm they have removed visible personal information. Demo photos are illustrative examples, not photos of actual NDHU reports.
+Shared claims, two-party handover, archived listings, chat, match and return notifications, moderator queues, Recovery Point editing, shared accounts, and image storage require all Supabase migrations and repository secrets. In Preview mode, report aging and archive controls remain local to the browser; cross-user claim and return workflows are unavailable. A local demo account is not a real authenticated user and cannot receive claims. Report photos are public; uploaders must confirm they have removed visible personal information. Demo photos are illustrative examples, not photos of actual NDHU reports.
 
 ## Map and data notes
 
